@@ -33,7 +33,7 @@ function ChipGroup<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-base font-semibold text-stone-800">{legend}</legend>
+      <legend className="mb-2 text-base font-semibold text-stone-800 dark:text-stone-200">{legend}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const active = selected.includes(o.value);
@@ -46,7 +46,7 @@ function ChipGroup<T extends string>({
               className={`inline-flex min-h-11 items-center rounded-full border px-4 text-base transition ${
                 active
                   ? "border-violet-600 bg-violet-600 text-white"
-                  : "border-stone-300 bg-white text-stone-700 hover:border-violet-400"
+                  : "border-stone-300 bg-white text-stone-700 hover:border-violet-400 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-300"
               }`}
             >
               {o.label}
@@ -79,7 +79,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
   const filterPanel = (
     <div className="space-y-6">
       <div>
-        <label htmlFor="venue-search" className="mb-2 block text-base font-semibold text-stone-800">
+        <label htmlFor="venue-search" className="mb-2 block text-base font-semibold text-stone-800 dark:text-stone-200">
           Search
         </label>
         <input
@@ -88,7 +88,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
           value={filters.query}
           onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
           placeholder="Name, district…"
-          className="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+          className="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400 dark:focus:ring-violet-800"
         />
       </div>
 
@@ -124,7 +124,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
       />
 
       <fieldset className="space-y-3">
-        <legend className="mb-2 text-base font-semibold text-stone-800">MVV transit access</legend>
+        <legend className="mb-2 text-base font-semibold text-stone-800 dark:text-stone-200">MVV transit access</legend>
         <div className="flex flex-wrap gap-2">
           {TRANSIT_MODES.map((m) => {
             const active = filters.transitModes.includes(m);
@@ -137,7 +137,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
                 className={`inline-flex min-h-11 items-center rounded-full border px-4 text-base transition ${
                   active
                     ? "border-violet-600 bg-violet-600 text-white"
-                    : "border-stone-300 bg-white text-stone-700 hover:border-violet-400"
+                    : "border-stone-300 bg-white text-stone-700 hover:border-violet-400 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-300"
                 }`}
               >
                 {m}
@@ -145,7 +145,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
             );
           })}
         </div>
-        <label className="flex flex-wrap items-center gap-2 text-base text-stone-700">
+        <label className="flex flex-wrap items-center gap-2 text-base text-stone-700 dark:text-stone-300">
           Max. walk from station
           <select
             value={filters.maxWalkMinutes ?? ""}
@@ -155,7 +155,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
                 maxWalkMinutes: e.target.value === "" ? null : Number(e.target.value),
               }))
             }
-            className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-base"
+            className="min-h-11 rounded-lg border border-stone-300 bg-white px-3 text-base dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100"
           >
             <option value="">Any</option>
             {WALK_OPTIONS.map((m) => (
@@ -171,7 +171,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
         <button
           type="button"
           onClick={() => setFilters(EMPTY_FILTERS)}
-          className="min-h-11 text-base font-medium text-violet-700 underline-offset-2 hover:underline"
+          className="min-h-11 text-base font-medium text-violet-700 dark:text-violet-300 underline-offset-2 hover:underline"
         >
           Clear all filters
         </button>
@@ -186,7 +186,7 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
           type="button"
           onClick={() => setShowFilters((s) => !s)}
           aria-expanded={showFilters}
-          className="mb-4 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-4 py-2 text-base font-semibold text-stone-800 lg:hidden"
+          className="mb-4 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-4 py-2 text-base font-semibold text-stone-800 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200 lg:hidden"
         >
           {showFilters ? "Hide filters" : "Show filters"}
         </button>
@@ -195,21 +195,21 @@ export function VenueExplorer({ venues }: { venues: Venue[] }) {
 
       <div>
         <div className="mb-4 flex items-baseline justify-between">
-          <h2 id="browse-heading" className="text-xl font-semibold text-stone-900">
+          <h2 id="browse-heading" className="text-xl font-semibold text-stone-900 dark:text-stone-50">
             Browse venues
           </h2>
-          <p className="text-base text-stone-600" aria-live="polite">
+          <p className="text-base text-stone-600 dark:text-stone-400" aria-live="polite">
             {results.length} of {venues.length}
           </p>
         </div>
 
         {results.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-stone-300 p-10 text-center text-stone-600">
+          <div className="rounded-2xl border border-dashed border-stone-300 p-10 text-center text-stone-600 dark:border-stone-600 dark:text-stone-400">
             No venues match these filters.{" "}
             <button
               type="button"
               onClick={() => setFilters(EMPTY_FILTERS)}
-              className="font-medium text-violet-700 hover:underline"
+              className="font-medium text-violet-700 dark:text-violet-300 hover:underline"
             >
               Clear filters
             </button>
