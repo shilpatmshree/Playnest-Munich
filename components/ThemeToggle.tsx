@@ -41,13 +41,13 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-stone-300 bg-white px-4 text-base font-medium text-stone-800 shadow-sm transition hover:border-violet-400 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-violet-400"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-3 text-base sm:px-4 font-medium text-stone-800 shadow-sm transition hover:border-violet-400 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-violet-400"
     >
       <span className="dark:hidden">
-        <span aria-hidden>🌙</span> Dark mode
+        <span aria-hidden>🌙</span> <span className="sr-only sm:not-sr-only">Dark mode</span>
       </span>
       <span className="hidden dark:inline">
-        <span aria-hidden>☀️</span> Light mode
+        <span aria-hidden>☀️</span> <span className="sr-only sm:not-sr-only">Light mode</span>
       </span>
     </button>
   );

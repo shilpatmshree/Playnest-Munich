@@ -8,7 +8,7 @@ export default function Home() {
     <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-8">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-base font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+          <p className="text-lg font-semibold uppercase sm:text-xl tracking-wide text-violet-700 dark:text-violet-300">
             PlayNest München
           </p>
           <ThemeToggle />
