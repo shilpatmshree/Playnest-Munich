@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PlayNest München
 
-## Getting Started
+PlayNest helps parents in and around Munich find places to go with young children:
+indoor play areas, toddler play cafés, museums and Eltern-Kind-Zentren (family centres).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **28 verified venues** within about 40 km of München Hauptbahnhof. Each one is checked against
+  its official website and shows its sources and the date it was last checked.
+- **Filters** for type of place, age group (1–3, 3–6, 6–10), region, price, amenities
+  (stroller access, changing table, café and more), MVV transport mode and walking time from the stop.
+- **Getting there by MVV:** nearest stations, U-Bahn / S-Bahn / tram / bus lines and walking time,
+  plus links to Google Maps and public-transport trip planning.
+- **Ask PlayNest:** describe what you need in plain English or German (e.g. *"Rainy Sunday with a
+  2-year-old in Schwabing, no car"*) and get matching venues with a reason for each, powered by
+  Claude via OpenRouter. It only suggests venues from the verified list.
+- **Mobile first:** works on phones from 360 px wide.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```
+   npm install
+   ```
+   The project's `.npmrc` only installs package versions that are at least 7 days old.
+2. Copy `.env.example` to `.env.local` and add your OpenRouter API key:
+   ```
+   OPENROUTER_API_KEY=sk-or-...
+   ```
+   `.env.local` is ignored by git, so never commit your key. Without a key the venue list and
+   filters still work; only Ask PlayNest is unavailable.
+3. Start the app:
+   ```
+   npm run dev
+   ```
+   Then open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+| Path | What it is |
+|---|---|
+| `app/page.tsx` | The main page |
+| `app/api/recommend/route.ts` | Ask PlayNest: sends the question to Claude and returns matching venues |
+| `components/` | Venue list and filters, venue cards, the Ask PlayNest box |
+| `lib/venues.ts` | The verified venue data with sources and MVV connections |
+| `lib/filters.ts` | Filter logic |
+| `rules.md` | Content rules every venue and page change must follow |
+| `Notes.md` | Project notes and to-dos |
 
-To learn more about Next.js, take a look at the following resources:
+## Content rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All venue information must come from official sources and be re-checked regularly. Google Maps
+links and MVV directions must be correct, and the page must work well on phones. See
+[`rules.md`](rules.md) for the full rules.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, and Claude Sonnet 5.5 via OpenRouter.
