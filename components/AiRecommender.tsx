@@ -54,11 +54,11 @@ export function AiRecommender() {
   }
 
   return (
-    <section aria-labelledby="ai-heading" className="rounded-3xl bg-gradient-to-br from-violet-100 to-amber-50 p-4 sm:p-8">
-      <h2 id="ai-heading" className="text-xl font-semibold text-stone-900">
+    <section aria-labelledby="ai-heading" className="rounded-3xl bg-gradient-to-br from-violet-100 to-amber-50 dark:from-violet-950 dark:to-stone-900 p-4 sm:p-8">
+      <h2 id="ai-heading" className="text-xl font-semibold text-stone-900 dark:text-stone-50">
         Ask PlayNest ✨
       </h2>
-      <p className="mt-1 text-base text-stone-600">
+      <p className="mt-1 text-base text-stone-600 dark:text-stone-300">
         Describe your day, your child and where you are – Claude suggests places that fit.
       </p>
 
@@ -81,7 +81,7 @@ export function AiRecommender() {
           maxLength={500}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g. Somewhere warm for a 1-year-old in Neuhausen, reachable by tram"
-          className="min-h-12 flex-1 rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 shadow-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200"
+          className="min-h-12 flex-1 rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 shadow-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-200 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400 dark:focus:ring-violet-800"
         />
         <button
           type="submit"
@@ -102,7 +102,7 @@ export function AiRecommender() {
               ask(ex);
             }}
             disabled={loading}
-            className="min-h-11 rounded-2xl border border-violet-200 bg-white/70 px-4 py-2 text-left text-base text-violet-800 transition hover:bg-white disabled:opacity-50"
+            className="min-h-11 rounded-2xl border border-violet-200 bg-white/70 px-4 py-2 text-left text-base text-violet-800 transition hover:bg-white dark:border-violet-800 dark:bg-stone-900/60 dark:text-violet-200 dark:hover:bg-stone-900 disabled:opacity-50"
           >
             {ex}
           </button>
@@ -110,11 +110,11 @@ export function AiRecommender() {
       </div>
 
       <div aria-live="polite">
-        {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-base text-red-800">{error}</p>}
+        {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-base text-red-800 dark:bg-red-950 dark:text-red-200">{error}</p>}
 
         {result && (
           <div className="mt-6">
-            <p className="text-stone-800">{result.summary}</p>
+            <p className="text-stone-800 dark:text-stone-200">{result.summary}</p>
             {result.recommendations.length > 0 && (
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {result.recommendations.map((r, i) => {
